@@ -15,6 +15,9 @@ import com.example.homemedialibrary.R;
 
 import java.util.List;
 
+import java.util.Random;
+
+
 public class MediaAdapter extends RecyclerView.Adapter<MediaAdapter.MediaViewHolder> {
 
     private List<MediaLibDTO> mediaList;
@@ -65,16 +68,36 @@ public class MediaAdapter extends RecyclerView.Adapter<MediaAdapter.MediaViewHol
 
             String mediaType = media.getMediaType();
             if ("Book".equalsIgnoreCase(mediaType)) {
-                icon.setImageResource(R.drawable.new_book);
+                if (media.getRandomBookImageRes() == -1) {
+                    int[] bookImages = {
+                            R.drawable.new_book1,
+                            R.drawable.new_book2,
+                            R.drawable.new_book3,
+                            R.drawable.new_book4
+                    };
+                    int randomIndex = new Random().nextInt(bookImages.length);
+                    media.setRandomBookImageRes(bookImages[randomIndex]);
+                }
+                icon.setImageResource(media.getRandomBookImageRes());
             } else if ("Movie".equalsIgnoreCase(mediaType)) {
-                icon.setImageResource(R.drawable.new_movie);
-            } else if ("Music".equalsIgnoreCase(mediaType)) {
-                icon.setImageResource(R.drawable.new_music);
-            } else {
-                icon.setImageResource(android.R.drawable.ic_menu_help);
-            }
+                if (media.getRandomMovieImageRes() == -1) {
+                    int[] movieImages = {
+                            R.drawable.new_movie1,
+                            R.drawable.new_movie2,
+                            R.drawable.new_movie3,
+                            R.drawable.new_movie4
+                    };
+                    int randomIndex = new Random().nextInt(movieImages.length);
+                    media.setRandomMovieImageRes(movieImages[randomIndex]);
+                }
+                icon.setImageResource(media.getRandomBookImageRes());
+                } else if ("Music".equalsIgnoreCase(mediaType)) {
+                    icon.setImageResource(R.drawable.new_music);
+                } else {
+                    icon.setImageResource(android.R.drawable.ic_menu_help);
+                }
 
-            itemView.setOnClickListener(v -> listener.onItemClick(media));
+                itemView.setOnClickListener(v -> listener.onItemClick(media));
+            }
         }
     }
-}

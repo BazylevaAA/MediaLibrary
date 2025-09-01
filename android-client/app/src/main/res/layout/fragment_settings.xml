@@ -5,13 +5,15 @@
     android:gravity="center"
     android:orientation="vertical"
     android:padding="24dp"
-    android:background="#FAFAFA">
+    android:background="@drawable/image_back">
 
     <Button
         android:id="@+id/button_exit"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="🚪 Выйти из приложения"
+        android:text="Выйти из приложения"
+        android:textColor="#FFF"
+        android:backgroundTint="#343533"
         android:textSize="18sp"
         android:padding="12dp" />
 </LinearLayout>

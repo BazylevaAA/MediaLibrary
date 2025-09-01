@@ -58,5 +58,26 @@ public class MediaLibDTO {
     public String getFilename() {
         return filename;
     }
+
+    private int randomBookImageRes = -1;
+
+    public int getRandomBookImageRes() {
+        return randomBookImageRes;
+    }
+
+    public void setRandomBookImageRes(int resId) {
+        this.randomBookImageRes = resId;
+    }
+
+    private int randomMovieImageRes = -1;
+
+    public int getRandomMovieImageRes() {
+        return randomBookImageRes;
+    }
+
+    public void setRandomMovieImageRes(int resId) {
+        this.randomBookImageRes = resId;
+    }
+
 }
 

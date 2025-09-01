@@ -1,13 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical"
-    android:padding="16dp"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="8dp"
+    android:background="@drawable/image_back">
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_music"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="8dp" />
 
+    <!-- Плеер снизу -->
+    <LinearLayout
+        android:id="@+id/player_panel"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@drawable/bg_player_bar"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/player_track_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Название песни"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:textColor="@color/white"
+            android:layout_gravity="center"/>
+
+        <TextView
+            android:id="@+id/player_track_author"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Автор песни"
+            android:textSize="14sp"
+            android:textColor="#B5B5B5"
+            android:layout_marginBottom="12dp"
+            android:layout_gravity="center"/>
+
+        <SeekBar
+            android:id="@+id/player_seekbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <ImageButton
+                android:id="@+id/button_prev"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@android:drawable/ic_media_previous"
+                android:background="@null"
+                android:contentDescription="Назад" />
+
+            <ImageButton
+                android:id="@+id/button_play_pause"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@android:drawable/ic_media_play"
+                android:background="@null"
+                android:contentDescription="Плей/Пауза" />
+
+            <ImageButton
+                android:id="@+id/button_next"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@android:drawable/ic_media_next"
+                android:background="@null"
+                android:contentDescription="Вперед" />
+        </LinearLayout>
+    </LinearLayout>
 </LinearLayout>

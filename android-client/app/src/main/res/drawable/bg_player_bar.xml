@@ -1,0 +1,6 @@
+<!-- res/drawable/bg_player_bar.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#6A7763"/>
+    <corners android:radius="20dp"/>
+</shape>

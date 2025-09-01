@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class FileViewerActivity extends AppCompatActivity {
 
-    private static final String BASE_URL = "http://10.0.2.2:8081/api/values/";
+    private static final String BASE_URL = "http://172.20.10.2:8081/api/values/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

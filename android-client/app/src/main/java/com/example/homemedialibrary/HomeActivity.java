@@ -1,6 +1,5 @@
 package com.example.homemedialibrary;
 
-
 import android.os.Bundle;
 import android.view.MenuItem;
 
@@ -27,6 +26,10 @@ public class HomeActivity extends AppCompatActivity {
         navigationView = findViewById(R.id.bottom_navigation);
         navigationView.setOnItemSelectedListener(this::SelectItem);
 
+        // Устанавливаем фрагмент книг только при первом создании
+        if (savedInstanceState == null) {
+            navigationView.setSelectedItemId(R.id.nav_books); // это вызовет SelectItem()
+        }
     }
 
     private Boolean SelectItem(MenuItem item){
@@ -40,11 +43,13 @@ public class HomeActivity extends AppCompatActivity {
             fragment = new MusicFragment();
         } else if (item.getItemId() == R.id.nav_settings) {
             fragment = new SettingsFragment();
-        }else {
+        } else {
             fragment = new BookFragment();
         }
 
-        getSupportFragmentManager().beginTransaction().replace(R.id.fragment_container,fragment).commit();
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .commit();
 
         return true;
     }
